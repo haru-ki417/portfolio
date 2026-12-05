@@ -3,7 +3,8 @@
 https://haru-ki417.github.io/portfolio/
 
 同志社大学 生命医科学部（医療情報学）髙橋春喜のポートフォリオサイトです。
-制作物 9 件の概要と事例ページ（`case-01.html` 〜 `case-09.html`）、英語版（`en.html`）があります。
+制作物 10 件の概要と事例ページ（`case-01.html` 〜 `case-09.html`）、英語版（`en.html`）があります。
+印刷・提出用の PDF 版（[`takahashi-haruki-portfolio.pdf`](takahashi-haruki-portfolio.pdf)、A4・4 ページ）は `print.html` から作っています。
 多くの制作物は、「その場で試す」から、ページを離れずにそのまま試せます。
 
 | 制作物 | ブラウザーで開く |
@@ -22,6 +23,8 @@ https://haru-ki417.github.io/portfolio/
 - トップの「制作物モニター」のチャンネルや、上の絞り込みで、制作物を領域ごとに表示できます
 - 「技術と制作物のつながり」で、技術を選ぶと使った制作物が、制作物を選ぶと使った技術が光ります
 - 事例ページの構成図は、データの流れに沿って順に組み上がります。ハードウェアを使う制作物には、回路図を 2D と 3D（回して見られる）の両方で載せています
+
+PDF 版は `print.html` をブラウザーで A4 に印刷（PDF に保存）して作り直せます。
 
 ビルド不要の静的サイトです（GitHub Pages: Deploy from a branch → `main` / `(root)`）。
 3D の回路図には [three.js](https://threejs.org/)（MIT ライセンス、`assets/vendor/three/`）を使っています。
