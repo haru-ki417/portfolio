@@ -640,3 +640,6 @@ body.vw-lock { overflow: hidden; }
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; transition-delay: 0s !important; scroll-behavior: auto !important; }
   .reveal { opacity: 1; transform: none; }
 }
+
+/* 動画のかわりに静止画を置く制作物 */
+.pj-media img.pj-shot { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 10px; border: 1px solid var(--line2); box-shadow: var(--shadow-lg); background: var(--mon-bg); }
