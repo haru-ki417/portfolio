@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Haruki Takahashi Portfolio</title>
 <meta name="description" content="Portfolio of Haruki Takahashi, a Medical Informatics student at Doshisha University. Thirteen projects: an AI-powered DICOM viewer, an RPG played with your heartbeat and body, an ESP32 earthquake alarm (QuakeScope), USB configuration automation, contactless vitals via rPPG, a study-and-wellbeing web app, a tremor measurement aid, a CT 3D workstation, a microscopy image-analysis app, a double-entry accounting system, a hospital management dashboard, a medical-equipment investment simulator and four exam-prep study apps — most can be tried right in the browser.">
-<meta name="theme-color" content="#0d1b24" media="(prefers-color-scheme: dark)">
-<meta name="theme-color" content="#fcf9f9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#060709" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#060709" media="(prefers-color-scheme: light)">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -16,8 +16,8 @@
 <meta property="og:image" content="https://haru-ki417.github.io/portfolio/assets/og-image.png">
 <meta property="og:url" content="https://haru-ki417.github.io/portfolio/en.html">
 <meta name="twitter:card" content="summary_large_image">
-<script>(function(){var d=document.documentElement,t=null;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.setAttribute('data-theme',t)})();</script>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>(function(){var d=document.documentElement,t=null;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='light'&&t!=='dark')t='dark';d.setAttribute('data-theme',t)})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=JetBrains+Mono:wght@400;500&family=IBM+Plex+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
@@ -40,12 +40,20 @@
     <div class="hero-copy">
       <p class="school">Doshisha University, Medical Informatics</p>
       <h1><span class="h-name">Haruki Takahashi</span><span class="h-sub" lang="ja">髙橋 春喜</span></h1>
-      <p class="hero-tag">Turning biosignals and medical data into working systems.</p>
+      <p class="hero-tag"><span>Turning biosignals and medical data</span><span>into <b>working systems</b>.</span></p>
       <p class="hero-lead">Capture biosignals with sensors, handle them safely in the cloud, and make them meaningful with AI and signal processing — I like to build every layer of that myself.</p>
       <div class="hero-acts"><a class="btn primary" href="#projects">See projects</a><a class="btn ghost" href="#contact">Get in touch</a><a class="btn ghost" href="takahashi-haruki-portfolio.pdf" target="_blank" rel="noopener">PDF (Japanese, A4)</a></div>
+      <dl class="hero-kpi"><div><dd>13</dd><dt>Projects</dt></div><div><dd>12</dd><dt>Try in the browser</dt></div><div><dd>4</dd><dt>IT certifications</dt></div></dl>
     </div>
-    <div class="monitor" id="monitor">
-      <div class="mon-top"><span>Project monitor</span><span class="mon-clock" id="mon-clock" aria-hidden="true"></span><span class="mon-total"><b>13</b> projects</span></div>
+    <div class="ws" id="ws">
+      <div class="ws-bar"><span class="ws-led"></span><span><b>PORTFOLIO</b> VIEWER</span><span class="ws-pt">TAKAHASHI^HARUKI</span><span class="mon-clock" id="mon-clock" aria-hidden="true"></span></div>
+      <div class="ws-vps">
+        <a class="vp c-img" href="#p-dicom" aria-label="Chest X-ray with the AI result"><img src="assets/hero/xray.jpg" alt="" width="760" height="600" decoding="async"><span class="vp-x"></span><span class="vp-y"></span><span class="ov tl"><b>MyDicomViewer</b><br>CR  CHEST PA</span><span class="ov tr">AUC 0.884<span>Pneumonia AI</span></span><span class="ov bl">Grad-CAM evidence map</span><span class="ov br" data-xy>X 000  Y 000</span></a>
+        <a class="vp c-img" href="#p-volume" aria-label="3D CT rendering"><img src="assets/hero/ct3d.jpg" alt="" width="760" height="600" decoding="async"><span class="vp-x"></span><span class="vp-y"></span><span class="ov tl"><b>VolumeScope</b><br>CT  3D VR</span><span class="ov tr">&lt;1% error<span>Volume measurement</span></span><span class="ov bl">Ray casting, written from scratch</span><span class="ov br" data-xy>X 000  Y 000</span></a>
+        <a class="vp c-img" href="#p-quant" aria-label="Immunostaining image analysis"><img src="assets/hero/ihc.jpg" alt="" width="760" height="600" decoding="async"><span class="vp-x"></span><span class="vp-y"></span><span class="ov tl"><b>QuantScope</b><br>IHC  DAB</span><span class="ov tr">70 / 70<span>Nuclei counted</span></span><span class="ov bl">Stain separation and positivity</span><span class="ov br" data-xy>X 000  Y 000</span></a>
+        <a class="vp live c-bio" href="#p-tremor" aria-label="Biosignal waveforms"><canvas id="vp-wave" aria-hidden="true"></canvas><span class="ov tl" style="top:auto;bottom:9px"><b>Biosignal</b><br>HR <span id="vp-hr">72</span> bpm</span><span class="ov tr">±0.08 Hz<span>Tremor frequency</span></span></a>
+      </div>
+      <div class="monitor" id="monitor">
       <div class="mon-chs">
         <button class="ch c-img" type="button" data-ch="img" data-wave="pleth" aria-pressed="false">
           <span class="ch-label">Medical imaging</span><span class="ch-num">3</span>
@@ -67,7 +75,8 @@
           <span class="ch-label">Mgmt & accounting</span><span class="ch-num">3</span>
           <canvas class="ch-trace" aria-hidden="true"></canvas>
         </button></div>
-      <p class="mon-hint">Press a channel to filter the projects</p>
+      <p class="mon-hint">Tap a channel to filter the projects</p>
+      </div>
     </div>
   </div>
 </section>
@@ -349,5 +358,6 @@
 </dialog>
 
 <script src="assets/main.js"></script>
+<script src="assets/hero.js"></script>
 </body>
 </html>

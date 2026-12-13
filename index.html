@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>髙橋 春喜 ポートフォリオ</title>
 <meta name="description" content="同志社大学 生命医科学部で医療情報学を専攻する髙橋春喜のポートフォリオ。AI搭載DICOMビューア、心拍や体の動きで遊ぶRPG、揺れ検知アラーム（QuakeScope）、USB構成管理、rPPGによる非接触バイタル推定、学習と体調の記録Webアプリ、振戦の測定補助ソフト、CT 3Dワークステーション、顕微鏡画像の解析アプリ、複式簿記の会計システム、病院の経営分析ダッシュボード、医療機器の投資判断シミュレーター、資格試験のスマホ演習アプリの13の制作物を掲載。多くはブラウザーからそのまま試せます。">
-<meta name="theme-color" content="#0d1b24" media="(prefers-color-scheme: dark)">
-<meta name="theme-color" content="#fcf9f9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#060709" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#060709" media="(prefers-color-scheme: light)">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -16,8 +16,8 @@
 <meta property="og:image" content="https://haru-ki417.github.io/portfolio/assets/og-image.png">
 <meta property="og:url" content="https://haru-ki417.github.io/portfolio/index.html">
 <meta name="twitter:card" content="summary_large_image">
-<script>(function(){var d=document.documentElement,t=null;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.setAttribute('data-theme',t)})();</script>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>(function(){var d=document.documentElement,t=null;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='light'&&t!=='dark')t='dark';d.setAttribute('data-theme',t)})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=JetBrains+Mono:wght@400;500&family=IBM+Plex+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
@@ -40,12 +40,20 @@
     <div class="hero-copy">
       <p class="school">同志社大学 生命医科学部 医療情報学専攻</p>
       <h1><span class="h-name">髙橋 春喜</span><span class="h-sub" lang="en">Haruki Takahashi</span></h1>
-      <p class="hero-tag">生体データと医療情報を、動くシステムに。</p>
+      <p class="hero-tag"><span>生体データと医療情報を、</span><span><b>動くシステム</b>に。</span></p>
       <p class="hero-lead">センサーで生体信号を取り、クラウドで安全に扱い、AI と信号処理で意味のある形にする。その全部を、自分の手で作り切ることを大切にしています。</p>
-      <div class="hero-acts"><a class="btn primary" href="#projects">制作物を見る</a><a class="btn ghost" href="#contact">連絡する</a><a class="btn ghost" href="takahashi-haruki-portfolio.pdf" target="_blank" rel="noopener">PDF 版（A4・5 ページ）</a></div>
+      <div class="hero-acts"><a class="btn primary" href="#projects">制作物を見る</a><a class="btn ghost" href="#contact">連絡する</a><a class="btn ghost" href="takahashi-haruki-portfolio.pdf" target="_blank" rel="noopener">PDF 版（A4・4 ページ）</a></div>
+      <dl class="hero-kpi"><div><dd>13</dd><dt>制作物</dt></div><div><dd>12</dd><dt>ブラウザーで試せる</dt></div><div><dd>4</dd><dt>IT の資格</dt></div></dl>
     </div>
-    <div class="monitor" id="monitor">
-      <div class="mon-top"><span>制作物モニター</span><span class="mon-clock" id="mon-clock" aria-hidden="true"></span><span class="mon-total"><b>13</b> 件</span></div>
+    <div class="ws" id="ws">
+      <div class="ws-bar"><span class="ws-led"></span><span><b>PORTFOLIO</b> VIEWER</span><span class="ws-pt">TAKAHASHI^HARUKI</span><span class="mon-clock" id="mon-clock" aria-hidden="true"></span></div>
+      <div class="ws-vps">
+        <a class="vp c-img" href="#p-dicom" aria-label="胸部X線とAIの判定"><img src="assets/hero/xray.jpg" alt="" width="760" height="600" decoding="async"><span class="vp-x"></span><span class="vp-y"></span><span class="ov tl"><b>MyDicomViewer</b><br>CR  CHEST PA</span><span class="ov tr">AUC 0.884<span>肺炎AI</span></span><span class="ov bl">Grad-CAM で根拠を表示</span><span class="ov br" data-xy>X 000  Y 000</span></a>
+        <a class="vp c-img" href="#p-volume" aria-label="CTの3D表示"><img src="assets/hero/ct3d.jpg" alt="" width="760" height="600" decoding="async"><span class="vp-x"></span><span class="vp-y"></span><span class="ov tl"><b>VolumeScope</b><br>CT  3D VR</span><span class="ov tr">誤差 1%以内<span>体積の計測</span></span><span class="ov bl">レイキャスティングを自作</span><span class="ov br" data-xy>X 000  Y 000</span></a>
+        <a class="vp c-img" href="#p-quant" aria-label="免疫染色の画像解析"><img src="assets/hero/ihc.jpg" alt="" width="760" height="600" decoding="async"><span class="vp-x"></span><span class="vp-y"></span><span class="ov tl"><b>QuantScope</b><br>IHC  DAB</span><span class="ov tr">70 / 70<span>核を正しく数える</span></span><span class="ov bl">染色の分離と陽性率</span><span class="ov br" data-xy>X 000  Y 000</span></a>
+        <a class="vp live c-bio" href="#p-tremor" aria-label="生体信号の波形"><canvas id="vp-wave" aria-hidden="true"></canvas><span class="ov tl" style="top:auto;bottom:9px"><b>Biosignal</b><br>HR <span id="vp-hr">72</span> bpm</span><span class="ov tr">±0.08 Hz<span>振戦の周波数</span></span></a>
+      </div>
+      <div class="monitor" id="monitor">
       <div class="mon-chs">
         <button class="ch c-img" type="button" data-ch="img" data-wave="pleth" aria-pressed="false">
           <span class="ch-label">医療画像</span><span class="ch-num">3</span>
@@ -68,6 +76,7 @@
           <canvas class="ch-trace" aria-hidden="true"></canvas>
         </button></div>
       <p class="mon-hint">チャンネルを押すと、制作物を絞り込めます</p>
+      </div>
     </div>
   </div>
 </section>
@@ -349,5 +358,6 @@
 </dialog>
 
 <script src="assets/main.js"></script>
+<script src="assets/hero.js"></script>
 </body>
 </html>
