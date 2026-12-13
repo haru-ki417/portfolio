@@ -3,8 +3,8 @@
 https://haru-ki417.github.io/portfolio/
 
 同志社大学 生命医科学部（医療情報学）髙橋春喜のポートフォリオサイトです。
-制作物 10 件の概要と事例ページ（`case-01.html` 〜 `case-09.html`）、英語版（`en.html`）があります。
-印刷・提出用の PDF 版（[`takahashi-haruki-portfolio.pdf`](takahashi-haruki-portfolio.pdf)、A4・4 ページ）は `print.html` から作っています。
+制作物 13 件の概要と事例ページ（`case-01.html` 〜 `case-12.html`）、英語版（`en.html`）があります。
+印刷・提出用の PDF 版（[`takahashi-haruki-portfolio.pdf`](takahashi-haruki-portfolio.pdf)、A4・5 ページ）は `print.html` から作っています。
 多くの制作物は、「その場で試す」から、ページを離れずにそのまま試せます。
 
 | 制作物 | ブラウザーで開く |
@@ -16,6 +16,9 @@ https://haru-ki417.github.io/portfolio/
 | TremorScope | https://haru-ki417.github.io/TremorScope/ |
 | VolumeScope | https://haru-ki417.github.io/VolumeScope/ |
 | QuantScope | https://haru-ki417.github.io/QuantScope/ |
+| LedgerScope | https://haru-ki417.github.io/LedgerScope/ |
+| HospitalScope | https://haru-ki417.github.io/HospitalScope/ |
+| CapexScope | https://haru-ki417.github.io/CapexScope/ |
 
 ## サイトのしくみ
 

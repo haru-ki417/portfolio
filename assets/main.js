@@ -74,9 +74,13 @@
       if (p < .62) return .6 + (p - .2) * .28;
       if (p < .7) return .72 - (p - .62) / .08 * 1.42;
       return -.7;
+    },
+    // 呼吸の波（ゆっくりした山と谷）
+    resp: function (p) {
+      return Math.sin(p * Math.PI * 2) * .55 + Math.sin(p * Math.PI * 4 + .6) * .08;
     }
   };
-  var PERIOD = { ecg: 74, pleth: 86, digital: 150, capno: 190 }; // 1 拍の幅（px）
+  var PERIOD = { ecg: 74, pleth: 86, digital: 150, capno: 190, resp: 230 }; // 1 拍の幅（px）
 
   function Trace(btn) {
     this.btn = btn;

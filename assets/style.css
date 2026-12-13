@@ -1,6 +1,6 @@
 /* 髙橋 春喜 ポートフォリオ
    ダーク = ベッドサイドモニター（暗い画面に光る波形）／ ライト = 心電図の記録紙（方眼の紙に、インクの波形）
-   チャンネルの色で、制作物の領域を表す: img = 医療画像 / bio = 生体信号 / hw = ハードウェア / cloud = クラウド・Web */
+   チャンネルの色で、制作物の領域を表す: img = 医療画像 / bio = 生体信号 / hw = ハードウェア / cloud = クラウド・Web / biz = 経営・会計 */
 
 :root {
   --font: "IBM Plex Sans JP", "Hiragino Sans", "Noto Sans JP", system-ui, sans-serif;
@@ -33,6 +33,7 @@
   --bio: #0e9258;
   --hw: #b4740a;
   --cloud: #6f4bd0;
+  --biz: #2d5bb5;
   --none: #6b6367;
   --mon-bg: #fffdfc;
   --mon-line: #ead9d6;
@@ -70,6 +71,7 @@
   --bio: #3ee08a;
   --hw: #f5b53f;
   --cloud: #b892ff;
+  --biz: #7fadff;
   --none: #9fb0b7;
   --mon-bg: #050d12;
   --mon-line: #16303b;
@@ -177,7 +179,7 @@ code { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; 
   backdrop-filter: blur(6px);
 }
 .tag::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--c, var(--muted)); box-shadow: 0 0 calc(var(--trace-glow) * 8px) var(--c, transparent); }
-.tag.t-img { --c: var(--img); } .tag.t-bio { --c: var(--bio); } .tag.t-hw { --c: var(--hw); } .tag.t-cloud { --c: var(--cloud); }
+.tag.t-img { --c: var(--img); } .tag.t-bio { --c: var(--bio); } .tag.t-hw { --c: var(--hw); } .tag.t-cloud { --c: var(--cloud); } .tag.t-biz { --c: var(--biz); }
 .tag.plain::before { display: none; }
 .tag.plain { padding-left: 10px; }
 
@@ -222,7 +224,7 @@ code { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; 
   text-align: left; background: transparent; border: 0; border-radius: 12px; padding: 8px 10px; cursor: pointer;
   position: relative; transition: background .25s;
 }
-.ch.c-img { --c: var(--img); } .ch.c-bio { --c: var(--bio); } .ch.c-hw { --c: var(--hw); } .ch.c-cloud { --c: var(--cloud); }
+.ch.c-img { --c: var(--img); } .ch.c-bio { --c: var(--bio); } .ch.c-hw { --c: var(--hw); } .ch.c-cloud { --c: var(--cloud); } .ch.c-biz { --c: var(--biz); }
 .ch + .ch::before { content: ""; position: absolute; left: 10px; right: 10px; top: -1px; border-top: 1px dashed var(--mon-line); }
 .ch:hover { background: color-mix(in srgb, var(--c) 7%, transparent); }
 .ch[aria-pressed="true"] { background: color-mix(in srgb, var(--c) 13%, transparent); }
@@ -251,7 +253,7 @@ code { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; 
 .chip i { width: 8px; height: 8px; border-radius: 50%; background: var(--c); }
 .chip:hover { border-color: var(--c); }
 .chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
-.chip.c-img[aria-pressed="true"], .chip.c-bio[aria-pressed="true"], .chip.c-hw[aria-pressed="true"], .chip.c-cloud[aria-pressed="true"] { background: var(--c); border-color: var(--c); color: var(--bg); }
+.chip.c-img[aria-pressed="true"], .chip.c-bio[aria-pressed="true"], .chip.c-hw[aria-pressed="true"], .chip.c-cloud[aria-pressed="true"], .chip.c-biz[aria-pressed="true"] { background: var(--c); border-color: var(--c); color: var(--bg); }
 .chip[aria-pressed="true"] i { background: currentColor; }
 .chip.try::before { content: ""; width: 0; height: 0; border-left: 7px solid currentColor; border-top: 4.5px solid transparent; border-bottom: 4.5px solid transparent; }
 .count { margin-left: auto; font-size: 13px; color: var(--muted); }
@@ -578,6 +580,7 @@ body.vw-lock { overflow: hidden; }
 .c-bio { --c: var(--bio); }
 .c-hw { --c: var(--hw); }
 .c-cloud { --c: var(--cloud); }
+.c-biz { --c: var(--biz); }
 .c-none { --c: var(--none); }
 
 /* ---------------------------------------------------------------- 現れる動き */
