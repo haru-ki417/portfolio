@@ -419,8 +419,8 @@ code { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; 
 .spec li:first-child { border-top: 0; padding-top: 0; }
 .spec li b { font-size: 14px; font-weight: 600; }
 .spec li small { font-size: 12px; color: var(--muted); line-height: 1.55; }
-.certs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
-.certs li { display: grid; grid-template-columns: 34px minmax(0, 1fr); column-gap: 10px; align-items: center; padding: 12px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); }
+.certs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
+.certs li { display: grid; grid-template-columns: 38px minmax(0, 1fr); column-gap: 10px; align-items: center; padding: 12px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); }
 .certs svg { grid-row: 1 / 3; width: 30px; height: 30px; fill: none; stroke: var(--accent); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .certs b { font-family: var(--num); font-size: 19px; font-weight: 600; line-height: 1.1; }
 .certs span { font-size: 12.5px; color: var(--muted); }
@@ -861,3 +861,11 @@ body {
   .vp img { transition: none; }
   .school::before { animation: none; }
 }
+
+/* 公式バッジと確認リンク */
+.certs li { position: relative; }
+.certs .cert-badge { grid-row: 1 / 3; width: 38px; height: 38px; }
+.certs .cert-verify { display: block; margin-top: 2px; font-size: 12px; color: var(--accent); white-space: nowrap; text-decoration: none; }
+.certs .cert-verify::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.certs .cert-verify:focus-visible { outline: none; }
+.certs li.has-badge:hover, .certs li.has-badge:focus-within { border-color: var(--accent); }
