@@ -219,6 +219,9 @@
     refreshInView();
   }
   chips.forEach(function (c) { c.addEventListener('click', function () { applyFilter(c.getAttribute('data-filter')); }); });
+  $$('[data-go-filter]').forEach(function (a) {
+    a.addEventListener('click', function () { applyFilter(a.getAttribute('data-go-filter')); });
+  });
   chBtns.forEach(function (c) {
     c.addEventListener('click', function () {
       var k = c.getAttribute('data-ch');
