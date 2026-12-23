@@ -329,22 +329,57 @@
   }
 
 
+
+  /* ------------------------------------------------------------ 事例ページ: 読んだ位置 */
+  if ($('.case-body')) {
+    var rb = doc.createElement('div'); rb.className = 'read-bar'; rb.setAttribute('aria-hidden', 'true');
+    doc.body.appendChild(rb);
+    var rbTick = false;
+    var rbUpd = function () {
+      rbTick = false;
+      var body = $('.case-body'), r = body.getBoundingClientRect();
+      var p = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - window.innerHeight)));
+      rb.style.transform = 'scaleX(' + p.toFixed(4) + ')';
+    };
+    window.addEventListener('scroll', function () { if (!rbTick) { rbTick = true; requestAnimationFrame(rbUpd); } }, { passive: true });
+    rbUpd();
+  }
+
   /* ------------------------------------------------------------ 画面の拡大表示 */
   var lb = $('#lb');
   if (lb && lb.showModal) {
     var lbImg = $('#lb-img'), lbCap = $('#lb-cap'), lbCnt = $('#lb-count'), lbList = [], lbI = 0, lbFrom = null;
+    var full = function (b) { return b.getAttribute('data-full') || b.getAttribute('href'); };
+    var capOf = function (b) {
+      if (b.hasAttribute('data-cap')) return b.getAttribute('data-cap');
+      var fc = b.closest('figure') && b.closest('figure').querySelector('figcaption');
+      return fc ? fc.textContent.trim() : (b.querySelector('img') ? b.querySelector('img').alt : '');
+    };
     var lbShow = function (i) {
       lbI = (i + lbList.length) % lbList.length;
       var b = lbList[lbI];
-      lbImg.src = b.getAttribute('data-full');
-      lbImg.alt = b.getAttribute('data-cap');
-      lbCap.textContent = b.getAttribute('data-cap');
+      lbImg.src = full(b);
+      lbImg.alt = capOf(b);
+      lbCap.textContent = capOf(b);
       lbCnt.textContent = (lbI + 1) + ' / ' + lbList.length;
     };
-    $$('.shot[data-full]').forEach(function (b) {
-      b.addEventListener('click', function () {
+    /* 事例ページ: 図のリンクも拡大表示にする（画像だけ。動画やGIFの説明リンクはそのまま） */
+    $$('.detail-visual > a[href]').forEach(function (a) {
+      if (!/\.(jpe?g|png|webp|gif)$/i.test(a.getAttribute('href'))) return;
+      a.classList.add('shot-fig'); a.setAttribute('data-group', 'case');
+      a.removeAttribute('target');
+    });
+    $$('.detail-visual.inline-fig > img').forEach(function (im) {
+      if (im.closest('a')) return;
+      im.classList.add('shot-fig'); im.setAttribute('data-group', 'case');
+      im.setAttribute('data-full', im.getAttribute('src')); im.setAttribute('tabindex', '0'); im.setAttribute('role', 'button');
+      im.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); im.click(); } });
+    });
+    $$('.shot[data-full], .shot-fig').forEach(function (b) {
+      b.addEventListener('click', function (e) {
+        e.preventDefault();
         var g = b.getAttribute('data-group');
-        lbList = $$('.shot[data-group="' + g + '"]');
+        lbList = $$('.shot[data-group="' + g + '"], .shot-fig[data-group="' + g + '"]');
         lb.classList.toggle('single', lbList.length < 2);
         lbFrom = b; lbShow(lbList.indexOf(b)); lb.showModal();
       });

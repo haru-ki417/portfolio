@@ -1119,3 +1119,34 @@ body {
   .gh-nums b { font-size: 26px; min-width: 1.6em; }
   .gh-nums span { font-size: 12.5px; }
 }
+
+/* ------------------------------------------------------------ 事例ページ */
+.case-kpi { margin: 14px 0 0; }
+.case-hero .case-kpi dd { font-size: clamp(26px, 3vw, 36px); }
+.case-more { border: 1px solid var(--line); border-radius: 16px; margin: 0 0 34px; }
+.shot-fig { cursor: zoom-in; position: relative; }
+.shot-fig::after { content: ""; position: absolute; right: 12px; top: 12px; width: 30px; height: 30px; border-radius: 8px; background: rgba(6, 12, 16, .62) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5'/%3E%3C/svg%3E") center / 15px no-repeat; opacity: 0; transition: opacity .25s; }
+.shot-fig:hover::after, .shot-fig:focus-visible::after { opacity: 1; }
+.detail-visual.narrow { max-width: 560px; margin-left: auto; margin-right: auto; }
+.case-nav a { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto auto; column-gap: 14px; align-items: center; }
+.case-nav a .cn-th { grid-row: 1 / 3; grid-column: 1; }
+.case-nav a span, .case-nav a b { grid-column: 2; }
+.case-nav .next { grid-template-columns: minmax(0, 1fr) auto; }
+.case-nav .next .cn-th { grid-column: 2; }
+.case-nav .next span, .case-nav .next b { grid-column: 1; }
+.cn-th { width: 88px; height: 55px; object-fit: cover; border-radius: 8px; border: 1px solid var(--line); background: var(--bg2); transition: transform .35s var(--ease); }
+.cn-th-ic { display: grid; place-items: center; }
+.cn-th-ic svg { width: 22px; height: 22px; fill: none; stroke: var(--muted); stroke-width: 1.6; stroke-linejoin: round; }
+.case-nav a:hover .cn-th { transform: scale(1.05); }
+.case-nav a:hover { transform: translateY(-2px); }
+@media (max-width: 560px) { .cn-th { width: 60px; height: 38px; } .case-nav a { padding: 12px 14px; column-gap: 10px; } }
+/* 事例ページ: 見出しの番号と、読んだ位置のバー */
+.case-cols article, .case-body .dsec-wrap { counter-reset: dsec; }
+.case-body { counter-reset: dsec; }
+.dsec > h2 { display: flex; align-items: baseline; gap: 14px; }
+.dsec > h2::before { counter-increment: dsec; content: counter(dsec, decimal-leading-zero); font: 600 .5em/1 var(--mono); letter-spacing: .08em; color: var(--c, var(--accent)); padding: 5px 7px; border: 1px solid color-mix(in srgb, var(--c, var(--accent)) 45%, var(--line)); border-radius: 6px; transform: translateY(-.25em); flex: none; }
+.read-bar { position: fixed; left: 0; top: 0; height: 2px; width: 100%; transform-origin: left; transform: scaleX(0); background: var(--c, var(--accent)); z-index: 60; pointer-events: none; }
+.pi-th { flex: none; width: 56px; height: 35px; object-fit: cover; border-radius: 6px; border: 1px solid var(--line); background: var(--bg2); transition: transform .3s var(--ease), border-color .2s; }
+.pi:hover .pi-th { transform: scale(1.06); border-color: var(--c); }
+.pi.is-dim .pi-th { filter: grayscale(1); }
+@media (max-width: 760px) { .pi-th { width: 44px; height: 28px; } }
