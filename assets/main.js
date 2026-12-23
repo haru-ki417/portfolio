@@ -328,6 +328,44 @@
     draw();
   }
 
+
+  /* ------------------------------------------------------------ 画面の拡大表示 */
+  var lb = $('#lb');
+  if (lb && lb.showModal) {
+    var lbImg = $('#lb-img'), lbCap = $('#lb-cap'), lbCnt = $('#lb-count'), lbList = [], lbI = 0, lbFrom = null;
+    var lbShow = function (i) {
+      lbI = (i + lbList.length) % lbList.length;
+      var b = lbList[lbI];
+      lbImg.src = b.getAttribute('data-full');
+      lbImg.alt = b.getAttribute('data-cap');
+      lbCap.textContent = b.getAttribute('data-cap');
+      lbCnt.textContent = (lbI + 1) + ' / ' + lbList.length;
+    };
+    $$('.shot[data-full]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var g = b.getAttribute('data-group');
+        lbList = $$('.shot[data-group="' + g + '"]');
+        lb.classList.toggle('single', lbList.length < 2);
+        lbFrom = b; lbShow(lbList.indexOf(b)); lb.showModal();
+      });
+    });
+    $('#lb-prev').addEventListener('click', function () { lbShow(lbI - 1); });
+    $('#lb-next').addEventListener('click', function () { lbShow(lbI + 1); });
+    $('#lb-close').addEventListener('click', function () { lb.close(); });
+    lb.addEventListener('click', function (e) { if (e.target === lb || e.target.classList.contains('lb-fig')) lb.close(); });
+    lb.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); lbShow(lbI - 1); }
+      else if (e.key === 'ArrowRight') { e.preventDefault(); lbShow(lbI + 1); }
+    });
+    var tx = null;
+    lb.addEventListener('touchstart', function (e) { tx = e.touches[0].clientX; }, { passive: true });
+    lb.addEventListener('touchend', function (e) {
+      if (tx === null) return; var dx = e.changedTouches[0].clientX - tx; tx = null;
+      if (Math.abs(dx) > 50 && lbList.length > 1) lbShow(lbI + (dx < 0 ? 1 : -1));
+    }, { passive: true });
+    lb.addEventListener('close', function () { lbImg.removeAttribute('src'); if (lbFrom) lbFrom.focus(); });
+  }
+
   /* ------------------------------------------------------------ その場で試す */
   var dlg = $('#viewer');
   if (dlg) {
