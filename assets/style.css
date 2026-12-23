@@ -1185,3 +1185,29 @@ body {
   .hk-arr { opacity: .5; transform: none; }
 }
 @media (max-width: 1240px) and (min-width: 1021px) { .hero-kpi { grid-template-columns: repeat(2, minmax(0, 1fr)); } .hk { flex-direction: row; flex-wrap: wrap; align-items: baseline; column-gap: 10px; } .hk small { flex-basis: 100%; } }
+/* 画面ストリップは常にカードの最後（左右反転のカードで動画が下に押し出されないように） */
+.pj-shots { order: 3; }
+
+/* ------------------------------------------------------------ 資格（分野ごと） */
+.certs-wrap { margin-top: 26px; border: 1px solid var(--line); border-radius: 18px; background: linear-gradient(180deg, var(--panel2), var(--panel)); overflow: hidden; scroll-margin-top: 90px; }
+.certs-head { display: flex; align-items: baseline; gap: 12px; padding: 16px 22px; border-bottom: 1px solid var(--line); }
+.certs-head h3 { font-size: 17px; margin: 0; }
+.certs-head b { font: 600 22px/1 var(--num); color: var(--accent); }
+.certs-head small { margin-left: auto; font-size: 12px; color: var(--muted); }
+.cg { display: grid; grid-template-columns: 190px minmax(0, 1fr); align-items: start; gap: 18px; padding: 14px 22px; position: relative; }
+.cg + .cg { border-top: 1px dashed var(--line); }
+.cg-h { margin: 0; padding-top: 14px; display: flex; align-items: center; gap: 10px; font-size: 13.5px; font-weight: 600; }
+.cg-h::before { content: ""; flex: none; width: 4px; height: 18px; border-radius: 2px; background: var(--k); }
+.cg-h i { font: 600 12px/1 var(--num); font-style: normal; color: var(--k); border: 1px solid color-mix(in srgb, var(--k) 45%, var(--line)); border-radius: 99px; padding: 2px 7px; }
+.cg .certs { grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
+.cg .certs li { border-left: 2px solid color-mix(in srgb, var(--k) 60%, var(--line)); }
+.cg .certs svg { stroke: var(--k); }
+.cg .certs li.has-badge:hover, .cg .certs li.has-badge:focus-within { border-color: var(--k); }
+@media (max-width: 760px) {
+  .cg { grid-template-columns: 1fr; gap: 8px; padding: 14px 16px; }
+  .cg-h { padding-top: 2px; }
+  .certs-head { padding: 14px 16px; flex-wrap: wrap; }
+  .certs-head small { margin-left: 0; flex-basis: 100%; }
+  .cg .certs { grid-template-columns: 1fr; }
+}
+.cg-h { padding-top: 24px; } @media (max-width: 760px) { .cg-h { padding-top: 2px; } }
