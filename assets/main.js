@@ -205,6 +205,11 @@
         n++;
       } else if (was) { pauseCard(card); }
     });
+    $$('.pi').forEach(function (it) {
+      var chs = (it.getAttribute('data-ch') || '').split(' ');
+      var on = f === 'all' || (f === 'try' ? it.getAttribute('data-try') === '1' : chs.indexOf(f) >= 0);
+      it.classList.toggle('is-dim', !on);
+    });
     if (count) count.querySelector('b').textContent = n;
     if (empty) empty.hidden = n > 0;
     if (fromMonitor) {
