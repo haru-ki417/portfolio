@@ -3,7 +3,7 @@
 https://haru-ki417.github.io/portfolio/
 
 同志社大学 生命医科学部（医療情報学）髙橋春喜のポートフォリオサイトです。
-制作物 13 件の概要と事例ページ（`case-01.html` 〜 `case-13.html`）、英語版（`en.html`）があります。
+制作物 14 件の概要と事例ページ（`case-01.html` 〜 `case-14.html`）、英語版（`en.html`）があります。
 印刷・提出用の PDF 版（[`takahashi-haruki-portfolio.pdf`](takahashi-haruki-portfolio.pdf)、A4・5 ページ）は `print.html` から作っています。
 多くの制作物は、「その場で試す」から、ページを離れずにそのまま試せます。
 
@@ -19,6 +19,7 @@ https://haru-ki417.github.io/portfolio/
 | LedgerScope | https://haru-ki417.github.io/LedgerScope/ |
 | HospitalScope | https://haru-ki417.github.io/HospitalScope/ |
 | CapexScope | https://haru-ki417.github.io/CapexScope/ |
+| 脳波による認知症の識別 | https://haru-ki417.github.io/eeg-alzheimer/ |
 | 資格試験のスマホ演習アプリ（13 本） | 下の表と `case-13.html` |
 
 ## 資格試験のスマホ演習アプリ（13 本）
@@ -49,7 +50,7 @@ https://haru-ki417.github.io/portfolio/
 - 「実績・活動」には AtCoder のレーティングの推移と上位の成績を載せています
 - 事例ページの構成図は、データの流れに沿って順に組み上がります。ハードウェアを使う制作物には、回路図を 2D と 3D（回して見られる）の両方で載せています
 
-PDF 版は `print.html` をブラウザーで A4 に印刷（PDF に保存）して作り直せます。
+PDF 版は `print.html` をブラウザーで A4・倍率 97% で印刷（PDF に保存）して作り直せます。
 
 ビルド不要の静的サイトです（GitHub Pages: Deploy from a branch → `main` / `(root)`）。
 3D の回路図には [three.js](https://threejs.org/)（MIT ライセンス、`assets/vendor/three/`）を使っています。
